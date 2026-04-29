@@ -1,328 +1,545 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SilvIA</title>
-    <link rel="shortcut icon" type="image/svg" href="assets/img/Group 10.png"/>
-
-    <!--link google font-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>SilvIA — Tecnologia para Longevidade e Bem-Estar</title>
+    <meta name="description" content="SilvIA é uma ferramenta virtual inteligente que auxilia no cuidado contínuo da saúde através do WhatsApp.">
+    <link rel="shortcut icon" type="image/png" href="assets/img/favicon.png"/>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chau+Philomene+One:ital@0;1&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-
-    <!--link css-->
     <link rel="stylesheet" href="assets/CSS/style.css">
 
-    <!--link Bootstrap icons-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- link htmx -->
-    <script src="https://unpkg.com/htmx.org@2.0.1" integrity="sha384-QWGpdj554B4ETpJJC9z+ZHJcA/i59TyjxEPXiiUgN2WmTyV5OEZWCD6gQhgkdpB/" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/htmx.org@2.0.1/dist/htmx.js" integrity="sha384-gpIh5aLQ0qmX8kZdyhsd6jA24uKLkqIr1WAGtantR4KsS97l/NRBvh8/8OYGThAf" crossorigin="anonymous"></script>
-
-    <!-- link aos -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-	
-	<script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const form = document.querySelector('form');
-            form.addEventListener('submit', async (e) => {
-                e.preventDefault(); // Evita o envio padrão do formulário
-
-                const formData = new FormData(form);
-                const data = {
-                    name: formData.get('name'),
-                    email: formData.get('email'),
-                    phone: formData.get('phone'),
-                    message: formData.get('message')
-                };
-
-                try {
-                    const response = await fetch('', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(data)
-                    });
-
-                    if (response.ok) {
-                        // Handle success (e.g., show a success message)
-                        alert('Formulário enviado com sucesso!');
-                    } else {
-                        // Handle error
-                        alert('Erro ao enviar o formulário.');
-                    }
-                } catch (error) {
-                    console.error('Error:', error);
-                    alert('Erro ao enviar o formulário.');
-                }
-            });
-        });
-    </script>
-
-    <!-- Development version -->
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-
-    <!-- Production version -->
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <header>
-        <div class="header__principal">
-            <img data-aos="fade-up" data-aos-delay="100" class="img__1" src="assets/img/Component 1.svg" alt="Logo SilvIA"/>        
-        </div> 
+
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="#hero" class="brand">
+                <img src="assets/img/Component 1.svg" alt="Logo SilvIA"/>
+            </a>
+            <nav class="nav-links" aria-label="Navegação principal">
+                <a href="#servicos">Serviços</a>
+                <a href="#diferenciais">Diferenciais</a>
+                <a href="#parceiros">Parceiros</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <a href="https://wa.me/5581996910121" target="_blank" rel="noopener" class="btn-magnetic nav-cta">
+                <span>Fale Conosco</span>
+                <i class="bi bi-whatsapp"></i>
+            </a>
+            <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </header>
+
     <main>
-        <section class="topo-do-site" id="secao1">
-            <div class="interface">
-                <div class="flex">
-                    <div class="txt-topo-site">
-                        <h1 data-aos="fade-right" data-aos-delay="90">SilvIA <span>Tecnologia para Longevidade e Bem-Estar</span></h1>
-                        <p data-aos="fade-right" data-aos-delay="80">SilvIA é uma ferramenta virtual inteligente que auxilia no cuidado contínuo da saúde, promovendo maior adesão do paciente ao seu tratamento e autonomia para pessoas com doenças crônicas, como hipertensão e diabetes. Integrada ao WhatsApp, a plataforma simplifica o monitoramento da saúde e reduz complicações médicas, melhorando a qualidade de vida.</p>
-                        <p data-aos="fade-right" data-aos-delay="70"><strong>Propósito:</strong> Ajudar as pessoas a viverem mais e melhor com o suporte da tecnologia.</p>
-                        <p data-aos="fade-right" data-aos-delay="60"><strong>Base científica:</strong> Desenvolvida com base em estudos sobre adesão ao tratamento, medicina preventiva e inteligência artificial aplicada à saúde.</p>
-                        <p data-aos="fade-right" data-aos-delay="50"><strong>Fácil acesso:</strong> Funciona diretamente no WhatsApp, sem necessidade de baixar novos aplicativos.</p>
-                        <div class="btn-contato">
-                            <a href="https://wa.me/5581996910121" target="_blank">
-                                <button data-aos="fade-right" data-aos-delay="40">Fale Conosco</button>
-                            </a>
+        <section class="hero" id="hero">
+            <div class="hero-orb orb-1"></div>
+            <div class="hero-orb orb-2"></div>
+            <div class="hero-orb orb-3"></div>
+
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <span class="eyebrow reveal">
+                        <i class="bi bi-stars"></i> Saúde + Inteligência Artificial
+                    </span>
+                    <h1 class="hero-title">
+                        <span class="line"><span class="word">SilvIA</span></span>
+                        <span class="line"><span class="word gradient-text">Tecnologia para</span></span>
+                        <span class="line"><span class="word gradient-text">Longevidade</span></span>
+                        <span class="line"><span class="word">e Bem-Estar.</span></span>
+                    </h1>
+                    <p class="hero-sub reveal">
+                        Uma assistente virtual inteligente que cuida da sua saúde
+                        diariamente e pode funcionar tanto na web, aplicativos e no WhatsApp — promovendo adesão ao tratamento
+                        e autonomia para pessoas com hipertensão, diabetes e outras
+                        condições crônicas.
+                    </p>
+
+                    <div class="hero-actions reveal">
+                        <a href="https://wa.me/5581996910121" target="_blank" rel="noopener" class="btn-primary btn-magnetic">
+                            <span>Comece agora</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <a href="#servicos" class="btn-ghost">
+                            <i class="bi bi-play-circle"></i>
+                            <span>Ver serviços</span>
+                        </a>
+                    </div>
+
+                    <ul class="hero-tags reveal">
+                        <li><i class="bi bi-globe2"></i> Web</li>
+                        <li><i class="bi bi-phone"></i> App</li>
+                        <li><i class="bi bi-whatsapp"></i> WhatsApp</li>
+                        <li><i class="bi bi-check2-circle"></i> Suporte 24h</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual" data-tilt-parent>
+                    <div class="device-stack" data-tilt>
+                        <div class="device-glow"></div>
+                        <div class="device-ring ring-1"></div>
+                        <div class="device-ring ring-2"></div>
+                        <img src="assets/img/Group 8.png" alt="SilvIA no WhatsApp" class="device-img"/>
+
+                        <div class="float-badge badge-bp">
+                            <i class="bi bi-heart-pulse-fill"></i>
+                            <div>
+                                <strong>120/80</strong>
+                                <small>Pressão estável</small>
+                            </div>
                         </div>
-                    </div><!-- txt-topo-site -->
-                    <div class="img-topo-site">
-                        <img data-aos="zoom-in" data-aos-delay="70" src="assets/img/Group 8.png" alt="devices">
-                    </div><!-- img-topo-site -->
-                </div><!-- flex -->
-            </div><!-- interface -->
-        </section><!-- topo-do-site -->
 
-        <!-- Seção com cards -->
-        <section class="secao4" id="sobre">
-            <h2 data-aos="zoom-in" data-aos-delay="70" class="titulo__secao4">Nossos <span>principais</span> serviços<br></h2>
-            <div class="secao4-div">
-                <!-- Card 1 -->
-                <div data-aos="zoom-in" data-aos-delay="70" class="secao4-div-card">
-                    <i class="bi bi-alarm"></i>
-                    <h3>Alarmes programados</h3>
-                    <p class="paragrafo__card">SilvIA lembra você de tomar seus medicamentos e medir a pressão arterial no horário certo.</p>
-                </div>
+                        <div class="float-badge badge-pill">
+                            <i class="bi bi-capsule"></i>
+                            <div>
+                                <strong>09:00</strong>
+                                <small>Hora do remédio</small>
+                            </div>
+                        </div>
 
-                <!-- Card 2 -->
-                <div data-aos="zoom-in" data-aos-delay="70" class="secao4-div-card">
-                    <i class="bi bi-capsule"></i>
-                    <h3>Organização de medicações</h3>
-                    <p class="paragrafo__card">Gerencie seus remédios e evite esquecimentos ou interações perigosas.</p>
-                </div>
-
-                <!-- Card 3 -->
-                <div data-aos="zoom-in" data-aos-delay="70" class="secao4-div-card">
-                    <i class="bi bi-clipboard2-pulse"></i>
-                    <h3>Monitoramento da sua saúde</h3>
-                    <p class="paragrafo__card">Acompanhe e registre sua pressão arterial, glicemia e sintomas em tempo real.</p>
-                </div>
-            </div>
-        </section>
-        <section class="secao4" id="sobre">
-            <div class="secao4-div">
-                <!-- Card 4 -->
-                <div data-aos="zoom-in" data-aos-delay="70" class="secao4-div-card">
-                    <i class="bi bi-robot"></i>
-                    <h3>Inteligência Artificial</h3>
-                    <p class="paragrafo__card">Gera laudos para o seu médico e demais profissionais de saúde.</p>
-                </div>
-
-                <!-- Card 5 -->
-                <div data-aos="zoom-in" data-aos-delay="70" class="secao4-div-card">
-                    <i class="bi bi-exclamation-circle"></i>
-                    <h3>Alerta para familiares e rede de apoio 24h</h3>
-                    <p class="paragrafo__card">Envie mensagens de alerta para familiares e rede de apoio a qualquer momento.</p>
-                </div>
-
-                <!-- Card 6 -->
-                <div data-aos="zoom-in" data-aos-delay="70" class="secao4-div-card">
-                    <i class="bi bi-person-arms-up"></i>
-                    <h3>Suporte 24h</h3>
-                    <p class="paragrafo__card">Receba orientações personalizadas para as suas dúvidas a qualquer momento.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="cards_infinity"><!-- cards infinitos -->
-            <h2 data-aos="zoom-in" data-aos-delay="70" class="titulo_cards_infinity">Parceiros que <span>confiam</span> em nós</h2>
-            <br>>
-                <div class="container">
-                    <div class="logos">
-                        <ul>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/LOGO FACEPE.png" alt="1">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/PD-removebg-preview.png>
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/logo inovenow.png" alt="3">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/Logo_Sebrae.png" alt="4">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/logo manguezal.webp" alt="5">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/LOGO_FACEPE.png" alt="6">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/PD-removebg-preview.png" alt="7">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/logo inovenow.png" alt="8">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="./assets/img/Logo_Sebrae.png" alt="9">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/logo manguezal.webp" alt="1">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/LOGO FACEPE.png" alt="1">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/PD-removebg-preview.png >
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/logo inovenow.png" alt="3">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/Logo_Sebrae.png" alt="4">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/logo manguezal.webp" alt="5">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/LOGO_FACEPE.png" alt="6">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/PD-removebg-preview.png" alt="7">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/logo inovenow.png" alt="8">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="./assets/img/Logo_Sebrae.png" alt="9">
-                            </li>
-                            <li>
-                                <img data-aos="zoom-in" data-aos-delay="90" src="/assets/img/logo manguezal.webp" alt="1">
-                            </li>
-                        </ul>
+                        <div class="float-badge badge-ai">
+                            <i class="bi bi-robot"></i>
+                            <div>
+                                <strong>IA ativa</strong>
+                                <small>Analisando dados</small>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </div>
+
+            <a href="#stats" class="scroll-cue" aria-label="Rolar para baixo">
+                <span></span>
+            </a>
         </section>
 
-<!-- SECTION DE TEXTOS -->
-        <section class="topo-do-site" id="secao1">
-            <h2 data-aos="zoom-in" data-aos-delay="70" class="titulo__secao4">Exclusividade que Diferencia a <span>Silvia</span><br> no Mercado</h2>
-            <div class="interface">
-                <div class="flex">
-                    <div class="txt-topo-site1">
-                        <h1 data-aos="fade-right" data-aos-delay="70">Foco na <br><span>Experiência Usuário</span></h1>
-                        <p data-aos="fade-right" data-aos-delay="70">Na SilvIA, tecnologia só faz sentido quando é fácil de usar, intuitiva e pensada para as pessoas. Por isso, colocamos a experiência do usuário no centro de tudo o que criamos.</p>
-                    </div><!-- txt-topo-site -->
-                    <div class="img-topo-site3">
-                        <img data-aos="fade-left" data-aos-delay="70" src="assets/img/experiência_usuário.png" alt="devices">
-                    </div><!-- img-topo-site -->
-                </div><!-- flex -->
-            </div><!-- interface -->
-        </section><!-- topo-do-site -->
-
-        <section class="topo-do-site" id="secao1">
-            <div class="interface">
-                <div class="flex">
-                    <div class="img-topo-site2" >
-                        <img data-aos="fade-right" data-aos-delay="70" src="assets/img/whatsApp.png" alt="devices">
-                    </div><!-- img-topo-site -->
-                    <div class="txt-topo-site2">
-                        <h1 data-aos="fade-left" data-aos-delay="70">Integração com <span>WhatsApp</span></h1>
-                        <p data-aos="fade-left" data-aos-delay="70">Acesso simples e direto: Nada de baixar aplicativos ou aprender novas plataformas. Algumas de nossas soluções funcionam diretamente no WhatsApp, o app de mensagens mais usado no Brasil.</p>
-
-                    </div><!-- txt-topo-site -->
-                    
-                </div><!-- flex -->
-            </div><!-- interface -->
-        </section><!-- topo-do-site -->
-
-        <section class="topo-do-site" id="secao1">
-            <div class="interface">
-                <div class="flex">
-                    <div class="txt-topo-site1">
-                        <h1 data-aos="fade-right" data-aos-delay="70"><span>Facilidade e Eficiência:</span> Pensando na Sua Necessidade</h1>
-                        <p data-aos="fade-right" data-aos-delay="70">Na SilvIA, cada solução é projetada para ser simples de usar e altamente eficiente. Nosso foco é entender a sua realidade e entregar tecnologia que resolve de verdade, sem complicação.</p>
-                    </div><!-- txt-topo-site -->
-                    <div class="img-topo-site3">
-                        <img data-aos="fade-left" data-aos-delay="70" src="assets/img/Facilidade_Eficiência.png" alt="devices">
-                    </div><!-- img-topo-site -->
-                </div><!-- flex -->
-            </div><!-- interface -->
-        </section><!-- topo-do-site -->
-
-        <section class="topo-do-site" id="secao1">
-            <div class="interface">
-                <div class="flex">
-                    <div class="img-topo-site2">
-                        <img data-aos="fade-right" data-aos-delay="70" src="assets/img/seu_cuidado.png" alt="devices">
-                    </div><!-- img-topo-site -->
-                    <div class="txt-topo-site2">
-                        <h1 data-aos="fade-left" data-aos-delay="70">Análise de Dados<br><span> Inteligente</span></h1>
-                        <p data-aos="fade-left" data-aos-delay="70">Monitoramento instantâneo: Cada interação com nossas soluções é registrada, analisada e transformada em informação útil imediatamente.</p>
-
-                    </div><!-- txt-topo-site -->
-                    
-                </div><!-- flex -->
-            </div><!-- interface -->
-        </section><!-- topo-do-site -->
-
-        <section class="formulario" id="secao5">
-            <div class="interface">
-                    <h2 data-aos="zoom-in" data-aos-delay="70" class="titulo__form">FALE AGORA COM A <span>GENTE!</span></h2>
-                <div class="flex">    
-                    <img data-aos="fade-right" data-aos-delay="70" class="img__form" src="assets/img/imgform.svg" alt="Foto telefone"/>
-                    <form action="">
-                        <input data-aos="fade-left" data-aos-delay="110" type="text" name="name" id="name" placeholder="Seu nome" required>
-                        <input data-aos="fade-left" data-aos-delay="100" type="text" name="email" id="email" placeholder="Seu email" required>
-                        <input data-aos="fade-left" data-aos-delay="90" type="text" name="phone" id="phone" placeholder="Seu celular">
-                        <textarea data-aos="fade-left" data-aos-delay="80" name="message" id="message" placeholder="Sua mensagem" required ></textarea>
-                        <div data-aos="fade-left" data-aos-delay="70" class="btn-enviar"><input type="submit" value="ENVIAR"></div>
-                    </form>
-                </div> <!-- flex -->   
-            </div><!-- interface -->
-        </section><!-- formulario -->
-    </main>
-    <footer>
-        <div class="interface">
-            <div class="line-footer">
-                <div class="flex">
-                    <div class="logo-footer">
-                        <img class="logo__footer" src="assets/img/Group 12.svg" alt="Logo footer">
-                    </div><!-- logo-footer -->
-                    <div class="btn-social">
-                        <a href="https://www.instagram.com/silv.ia.med/" target="_blank"><button><i class="bi bi-instagram" id="redes"></i></button></a>
-                        <a href="https://wa.me/5581996910121" target="_blank"><button><i class="bi bi-whatsapp" id="redes"></i></button></a>
-                        <a href="https://www.linkedin.com/in/silviamed/" target="_blank"><button><i class="bi bi-linkedin" id="redes"></i></button></a>
-                    </div><!-- btn-social -->
+        <section class="chat-demo" id="demo">
+            <div class="chat-demo-bg"></div>
+            <div class="chat-demo-grid">
+                <div class="chat-demo-text">
+                    <span class="eyebrow">Veja em ação</span>
+                    <h2 class="section-title" style="text-align:left">
+                        Um chatbot <span class="gradient-text">multiplataforma</span><br>
+                        para usar onde <span class="gradient-text">você quiser</span>.
+                    </h2>
+                    <p class="chat-demo-sub">
+                        A SilvIA é um chatbot inteligente que conversa em tempo real com
+                        o paciente — lembra dos remédios, registra a pressão e envia
+                        relatórios para o médico. E o melhor: pode ser integrado ao seu
+                        <strong>site</strong>, ao seu <strong>aplicativo</strong> ou
+                        funcionar direto no <strong>WhatsApp</strong>, com a mesma
+                        experiência em qualquer canal.
+                    </p>
+                    <ul class="chat-demo-bullets">
+                        <li><i class="bi bi-arrow-left-right"></i> Conversa bidirecional em tempo real</li>
+                        <li><i class="bi bi-puzzle-fill"></i> Integração em site, app e WhatsApp</li>
+                        <li><i class="bi bi-clipboard2-data-fill"></i> Registro automático de dados</li>
+                        <li><i class="bi bi-shield-lock-fill"></i> Dados protegidos</li>
+                    </ul>
                 </div>
-            </div><!-- line-footer -->   
-            
-        </div><!-- interface -->
+
+                <div class="chat-mock-wrap">
+                    <div class="chat-platforms" role="tablist">
+                        <button type="button" class="platform-pill" data-mock="site" role="tab" aria-selected="false"><i class="bi bi-globe2"></i> Site</button>
+                        <button type="button" class="platform-pill" data-mock="app" role="tab" aria-selected="false"><i class="bi bi-phone"></i> App</button>
+                        <button type="button" class="platform-pill active" data-mock="whatsapp" role="tab" aria-selected="true"><i class="bi bi-whatsapp"></i> WhatsApp</button>
+                    </div>
+
+                    <div class="chat-mock-stage">
+
+                        <!-- ===== SITE / WEB WIDGET ===== -->
+                        <div class="chat-mock site-mock" data-variant="site">
+                            <div class="chat-mock-glow"></div>
+                            <div class="browser-frame">
+                                <div class="browser-bar">
+                                    <span class="browser-dot red"></span>
+                                    <span class="browser-dot yellow"></span>
+                                    <span class="browser-dot green"></span>
+                                    <div class="browser-url"><i class="bi bi-lock-fill"></i> silv-ia.med</div>
+                                </div>
+                                <div class="browser-content">
+                                    <div class="browser-fake">
+                                        <div class="fake-line w70"></div>
+                                        <div class="fake-line w50"></div>
+                                        <div class="fake-blocks">
+                                            <div class="fake-block"></div>
+                                            <div class="fake-block"></div>
+                                        </div>
+                                        <div class="fake-line w40"></div>
+                                    </div>
+
+                                    <div class="site-widget">
+                                        <header class="widget-header">
+                                            <div class="chat-avatar small">
+                                                <i class="bi bi-robot"></i>
+                                                <span class="chat-online"></span>
+                                            </div>
+                                            <div class="chat-id">
+                                                <strong>SilvIA</strong>
+                                                <small>Responde em segundos</small>
+                                            </div>
+                                            <i class="bi bi-dash-lg widget-min"></i>
+                                        </header>
+                                        <div class="chat-body widget-body">
+                                            <div class="msg msg-in" data-msg><p>Olá! 👋 Sou a SilvIA, sua assistente de saúde. Como posso ajudar?</p></div>
+                                            <div class="msg msg-out" data-msg><p>Quero monitorar minha pressão</p></div>
+                                            <div class="msg msg-in" data-msg><p>Perfeito! Vou te acompanhar todos os dias 💙</p></div>
+                                            <div class="msg msg-in typing" data-msg><div class="typing-dots"><span></span><span></span><span></span></div></div>
+                                        </div>
+                                        <footer class="widget-input">
+                                            <span>Digite sua mensagem...</span>
+                                            <i class="bi bi-send-fill"></i>
+                                        </footer>
+                                    </div>
+                                    <button class="site-bubble" aria-hidden="true"><i class="bi bi-chat-dots-fill"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== APP MOBILE ===== -->
+                        <div class="chat-mock app-mock" data-variant="app">
+                            <div class="chat-mock-glow"></div>
+                            <div class="phone">
+                                <div class="phone-statusbar app-statusbar">
+                                    <span class="sb-time">9:41</span>
+                                    <span class="sb-icons">
+                                        <i class="bi bi-reception-4"></i>
+                                        <i class="bi bi-wifi"></i>
+                                        <span class="sb-battery"></span>
+                                    </span>
+                                </div>
+                                <header class="phone-header app-header2">
+                                    <i class="bi bi-arrow-left ph-icon"></i>
+                                    <div class="ph-avatar">
+                                        <i class="bi bi-robot"></i>
+                                    </div>
+                                    <div class="ph-name">
+                                        <strong>SilvIA</strong>
+                                        <small>Assistente de saúde</small>
+                                    </div>
+                                    <i class="bi bi-three-dots-vertical ph-icon"></i>
+                                </header>
+
+                                <div class="phone-body app-body2">
+                                    <span class="ph-day">Hoje</span>
+                                    <div class="msg msg-in" data-msg>
+                                        <p>Oi, Maria! 👋<br>Como está se sentindo?</p>
+                                        <span class="msg-time">08:01</span>
+                                    </div>
+                                    <div class="msg msg-out app-out2" data-msg>
+                                        <p>Esqueci o remédio ontem 😅</p>
+                                        <span class="msg-time">08:02 <i class="bi bi-check2-all"></i></span>
+                                    </div>
+                                    <div class="msg msg-in" data-msg>
+                                        <p>Tudo bem 💙 Vou te lembrar antes hoje.</p>
+                                        <span class="msg-time">08:02</span>
+                                    </div>
+                                    <div class="msg msg-out app-out2" data-msg>
+                                        <p>120 por 80</p>
+                                        <span class="msg-time">08:05 <i class="bi bi-check2-all"></i></span>
+                                    </div>
+                                    <div class="msg msg-in" data-msg>
+                                        <p>Ótimo! ✅ Pressão ideal. 📈</p>
+                                        <span class="msg-time">08:05</span>
+                                    </div>
+                                    <div class="msg msg-in typing" data-msg>
+                                        <div class="typing-dots"><span></span><span></span><span></span></div>
+                                    </div>
+                                </div>
+
+                                <nav class="app-tabbar">
+                                    <span><i class="bi bi-house-door-fill"></i></span>
+                                    <span><i class="bi bi-heart-pulse"></i></span>
+                                    <span class="active"><i class="bi bi-chat-dots-fill"></i></span>
+                                    <span><i class="bi bi-person"></i></span>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <!-- ===== WHATSAPP ===== -->
+                        <div class="chat-mock whatsapp-mock active" data-variant="whatsapp">
+                            <div class="chat-mock-glow"></div>
+                            <div class="phone">
+                                <div class="phone-statusbar wpp-statusbar">
+                                    <span class="sb-time">9:41</span>
+                                    <span class="sb-icons">
+                                        <i class="bi bi-reception-4"></i>
+                                        <i class="bi bi-wifi"></i>
+                                        <span class="sb-battery"></span>
+                                    </span>
+                                </div>
+                                <header class="phone-header wpp-header">
+                                    <i class="bi bi-arrow-left ph-icon"></i>
+                                    <div class="ph-avatar">
+                                        <i class="bi bi-robot"></i>
+                                    </div>
+                                    <div class="ph-name">
+                                        <strong>SilvIA</strong>
+                                        <small>online</small>
+                                    </div>
+                                    <i class="bi bi-camera-video-fill ph-icon"></i>
+                                    <i class="bi bi-telephone-fill ph-icon"></i>
+                                </header>
+
+                                <div class="phone-body wpp-body">
+                                    <span class="ph-day">Hoje</span>
+                                    <div class="msg msg-in" data-msg>
+                                        <p>Oi, Maria! 👋<br>Como está se sentindo?</p>
+                                        <span class="msg-time">08:01</span>
+                                    </div>
+                                    <div class="msg msg-out" data-msg>
+                                        <p>Esqueci o remédio ontem 😅</p>
+                                        <span class="msg-time">08:02 <i class="bi bi-check2-all"></i></span>
+                                    </div>
+                                    <div class="msg msg-in" data-msg>
+                                        <p>Tudo bem 💙 Vou te lembrar antes hoje.</p>
+                                        <span class="msg-time">08:02</span>
+                                    </div>
+                                    <div class="msg msg-out" data-msg>
+                                        <p>120 por 80</p>
+                                        <span class="msg-time">08:05 <i class="bi bi-check2-all"></i></span>
+                                    </div>
+                                    <div class="msg msg-in" data-msg>
+                                        <p>Ótimo! ✅ Pressão ideal. 📈</p>
+                                        <span class="msg-time">08:05</span>
+                                    </div>
+                                    <div class="msg msg-in typing" data-msg>
+                                        <div class="typing-dots"><span></span><span></span><span></span></div>
+                                    </div>
+                                </div>
+
+                                <footer class="phone-input wpp-input">
+                                    <i class="bi bi-emoji-smile"></i>
+                                    <span class="ph-input-text">Mensagem</span>
+                                    <i class="bi bi-mic-fill"></i>
+                                </footer>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="chat-platforms-caption">Clique nas pílulas acima para ver a SilvIA em cada canal.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="servicos">
+            <div class="section-head">
+                <span class="eyebrow">O que oferecemos</span>
+                <h2 class="section-title">Nossos <span class="gradient-text">principais</span> serviços</h2>
+                <p class="section-sub">Tecnologia que cuida de você 24 horas por dia, todos os dias.</p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="icon-wrap"><i class="bi bi-alarm"></i></div>
+                    <h3>Alarmes programados</h3>
+                    <p>SilvIA lembra você de tomar seus medicamentos e medir a pressão arterial no horário certo.</p>
+                </article>
+
+                <article class="service-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="icon-wrap"><i class="bi bi-capsule"></i></div>
+                    <h3>Organização de medicações</h3>
+                    <p>Gerencie seus remédios e evite esquecimentos ou interações perigosas.</p>
+                </article>
+
+                <article class="service-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="icon-wrap"><i class="bi bi-clipboard2-pulse"></i></div>
+                    <h3>Monitoramento da saúde</h3>
+                    <p>Acompanhe e registre sua pressão, glicemia e sintomas em tempo real.</p>
+                </article>
+
+                <article class="service-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="icon-wrap"><i class="bi bi-robot"></i></div>
+                    <h3>Inteligência Artificial</h3>
+                    <p>Gera laudos para o seu médico e demais profissionais de saúde.</p>
+                </article>
+
+                <article class="service-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="icon-wrap"><i class="bi bi-bell-fill"></i></div>
+                    <h3>Alerta para a rede de apoio</h3>
+                    <p>Envie mensagens de alerta para familiares e cuidadores a qualquer momento.</p>
+                </article>
+
+                <article class="service-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="icon-wrap"><i class="bi bi-headset"></i></div>
+                    <h3>Suporte 24h</h3>
+                    <p>Receba orientações personalizadas para suas dúvidas a qualquer momento.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="differentials" id="diferenciais">
+            <div class="section-head">
+                <span class="eyebrow">Por que SilvIA</span>
+                <h2 class="section-title">Exclusividade que diferencia a <span class="gradient-text">SilvIA</span> no mercado</h2>
+            </div>
+
+            <div class="diff-row">
+                <div class="diff-text">
+                    <span class="diff-num">01</span>
+                    <h3>Foco na <span class="gradient-text">experiência do usuário</span></h3>
+                    <p>Na SilvIA, tecnologia só faz sentido quando é fácil de usar, intuitiva e pensada para as pessoas. Por isso, colocamos a experiência do usuário no centro de tudo o que criamos.</p>
+                </div>
+                <div class="diff-img" data-parallax="0.15">
+                    <img src="assets/img/experiência_usuário.png" alt="Experiência do usuário"/>
+                    <div class="img-shine"></div>
+                </div>
+            </div>
+
+            <div class="diff-row reverse">
+                <div class="diff-text">
+                    <span class="diff-num">02</span>
+                    <h3>Integração <span class="gradient-text">multiplataforma</span>: site, app e WhatsApp</h3>
+                    <p>A SilvIA é um chatbot bidirecional que se adapta ao canal do paciente. Embeda no seu <strong>site</strong>, integra no seu <strong>aplicativo</strong> ou conversa direto pelo <strong>WhatsApp</strong> — sem fricção, sem instalação extra, com a mesma inteligência em todos os pontos de contato.</p>
+                </div>
+                <div class="diff-img" data-parallax="0.2">
+                    <img src="assets/img/whatsApp.png" alt="Integração com WhatsApp"/>
+                    <div class="img-shine"></div>
+                </div>
+            </div>
+
+            <div class="diff-row">
+                <div class="diff-text">
+                    <span class="diff-num">03</span>
+                    <h3><span class="gradient-text">Facilidade e eficiência</span> pensando em você</h3>
+                    <p>Cada solução é projetada para ser simples de usar e altamente eficiente. Nosso foco é entender a sua realidade e entregar tecnologia que resolve de verdade, sem complicação.</p>
+                </div>
+                <div class="diff-img" data-parallax="0.15">
+                    <img src="assets/img/Facilidade_Eficiência.png" alt="Facilidade e eficiência"/>
+                    <div class="img-shine"></div>
+                </div>
+            </div>
+
+            <div class="diff-row reverse">
+                <div class="diff-text">
+                    <span class="diff-num">04</span>
+                    <h3>Análise de dados <span class="gradient-text">inteligente</span></h3>
+                    <p>Cada interação com nossas soluções é registrada, analisada e transformada em informação útil imediatamente — para um cuidado realmente preventivo.</p>
+                </div>
+                <div class="diff-img" data-parallax="0.2">
+                    <img src="assets/img/seu_cuidado.png" alt="Análise de dados inteligente"/>
+                    <div class="img-shine"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="partners" id="parceiros">
+            <div class="section-head">
+                <span class="eyebrow">Confiança</span>
+                <h2 class="section-title">Parceiros que <span class="gradient-text">confiam</span> em nós</h2>
+            </div>
+            <div class="marquee">
+                <div class="marquee-track">
+                    <div class="partner-pill"><i class="bi bi-buildings"></i> FACEPE</div>
+                    <div class="partner-pill"><i class="bi bi-mortarboard"></i> Porto Digital</div>
+                    <div class="partner-pill"><i class="bi bi-lightbulb"></i> Inovenow</div>
+                    <div class="partner-pill"><i class="bi bi-briefcase"></i> SEBRAE</div>
+                    <div class="partner-pill"><i class="bi bi-tree"></i> Comunidade Manguezal</div>
+                    <div class="partner-pill"><i class="bi bi-rocket-takeoff"></i> Hub Inovação</div>
+                    <div class="partner-pill"><i class="bi bi-buildings"></i> FACEPE</div>
+                    <div class="partner-pill"><i class="bi bi-mortarboard"></i> Porto Digital</div>
+                    <div class="partner-pill"><i class="bi bi-lightbulb"></i> Inovenow</div>
+                    <div class="partner-pill"><i class="bi bi-briefcase"></i> SEBRAE</div>
+                    <div class="partner-pill"><i class="bi bi-tree"></i> Comunidade Manguezal</div>
+                    <div class="partner-pill"><i class="bi bi-rocket-takeoff"></i> Hub Inovação</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contato">
+            <div class="contact-bg-blob"></div>
+            <div class="section-head">
+                <span class="eyebrow">Vamos conversar</span>
+                <h2 class="section-title">Fale agora com a <span class="gradient-text">gente!</span></h2>
+                <p class="section-sub">Conte pra gente como podemos ajudar você ou alguém que você ama.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-visual" data-parallax="0.1">
+                    <img src="assets/img/imgform.svg" alt="Atendimento SilvIA"/>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <div class="field">
+                        <input type="text" name="name" id="name" placeholder=" " required>
+                        <label for="name">Seu nome</label>
+                    </div>
+                    <div class="field">
+                        <input type="email" name="email" id="email" placeholder=" " required>
+                        <label for="email">Seu e-mail</label>
+                    </div>
+                    <div class="field">
+                        <input type="tel" name="phone" id="phone" placeholder=" ">
+                        <label for="phone">Seu celular</label>
+                    </div>
+                    <div class="field">
+                        <textarea name="message" id="message" placeholder=" " rows="4" required></textarea>
+                        <label for="message">Sua mensagem</label>
+                    </div>
+                    <button type="submit" class="btn-primary btn-magnetic btn-block">
+                        <span>Enviar mensagem</span>
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+
+            <div class="footer-head">
+                <a href="#hero" class="footer-brand-link">
+                    <img class="footer-logo" src="assets/img/Component 1.svg" alt="SilvIA"/>
+                </a>
+                <p class="footer-tag">Tecnologia para você viver mais e melhor.<br>Cuidado contínuo, com a leveza de uma conversa.</p>
+
+                <div class="social" aria-label="Redes sociais">
+                    <a href="https://www.instagram.com/silv.ia.med/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://wa.me/5581996910121" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/in/silviamed/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+
+            <nav class="footer-nav" aria-label="Navegação do rodapé">
+                <a href="#servicos">Serviços</a>
+                <a href="#diferenciais">Diferenciais</a>
+                <a href="#demo">Veja em ação</a>
+                <a href="#parceiros">Parceiros</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <div class="footer-bottom">
+                <small class="footer-copy">© <span id="year"></span> SilvIA. Todos os direitos reservados.</small>
+                <div class="footer-legal">
+                    <a href="#">Privacidade</a>
+                    <span class="dot">•</span>
+                    <a href="#">Termos</a>
+                </div>
+            </div>
+        </div>
     </footer>
-    <script src="/assets/js/script.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    <script src="assets/js/script.js"></script>
 </body>
 </html>
